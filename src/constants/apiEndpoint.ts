@@ -29,7 +29,7 @@ const API_ENDPOINTS = {
 		DELETE: "/teacher",
 		CREATE: "/teacher/saveUser",
 		EDIT: "/teacher/edit",
-		UPDATE_PROFILE: "/teacher/update-profile",
+		UPDATE_PROFILE: "/auth/my-profile-update/",
 	},
 	USER_STATISTICS: "/user/statistics",
 	RESEARCH: {

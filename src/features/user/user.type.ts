@@ -12,8 +12,9 @@ export interface UserResponse {
 }
 
 export interface UserProfile {
-	id:number;
+	id: number;
 	fullName: string;
 	phone: string;
 	imageUrl: string | null;
+	role: string;
 }
