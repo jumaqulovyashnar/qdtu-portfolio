@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import useUserStore from "@/store/userStore";
 import { fileService } from "@/features/file/file.service";
 import { TeacherService } from "@/features/teacher/teacher.service";
 import type { ProfileFormData, UpdateProfileRequestBody } from "@/features/teacher/teacher.type";
@@ -67,6 +68,11 @@ export function useUpdateProfile() {
 			return { nextImageUrl, nextFileUrl };
 		},
 		onSuccess: (_data, variables) => {
+			const userInfo = useUserStore.getState().userInfo;
+			queryClient.invalidateQueries({
+				queryKey: ["user", userInfo.roles?.[0]?.code ?? "unknown"],
+				exact: true,
+			});
 			queryClient.invalidateQueries({ queryKey: ["teachers"] });
 			queryClient.invalidateQueries({
 				queryKey: ["teacher", "detail", variables.id],
